@@ -23,7 +23,7 @@ scene.add(new THREE.HemisphereLight('#e9f5ff','#4c3b25',2.4));{const sky=new THR
 const sun=new THREE.DirectionalLight('#fff4cf',3);sun.position.set(-12,18,-8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const mat=(c,rough=.7)=>new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:.05});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,260),mat('#4d6b3d'));ground.rotation.x=-Math.PI/2;ground.position.z=-70;ground.receiveShadow=true;scene.add(ground);
-const road=new THREE.Mesh(new THREE.PlaneGeometry(13.5,260),mat('#34383b'));road.rotation.x=-Math.PI/2;road.position.set(0,.012,-70);road.receiveShadow=true;scene.add(road);
+const roadMesh=new THREE.Mesh(new THREE.PlaneGeometry(13.5,260),mat('#34383b'));roadMesh.rotation.x=-Math.PI/2;roadMesh.position.set(0,.012,-70);roadMesh.receiveShadow=true;scene.add(roadMesh);
 function stripe(x,z){const m=new THREE.Mesh(new THREE.PlaneGeometry(.12,5),mat('#e8dfc1'));m.rotation.x=-Math.PI/2;m.position.set(x,.018,z);scene.add(m);return m}const stripes=[];for(let i=0;i<30;i++)stripes.push(stripe(0,-i*9));
 for(let side of [-1,1])for(let i=0;i<25;i++){const rail=new THREE.Mesh(new THREE.BoxGeometry(.12,.18,2.8),mat('#cfd1c4'));rail.position.set(side*6.25,.12,-i*10);scene.add(rail)}
 const car=new THREE.Group();
